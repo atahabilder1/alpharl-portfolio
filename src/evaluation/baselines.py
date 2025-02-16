@@ -38,10 +38,23 @@ class SixtyFortyStrategy:
 
 class BuyAndHoldStrategy:
     """Buy and hold strategy."""
-    
+
     def __init__(self, initial_weights):
         self.weights = initial_weights
-    
+
     def get_weights(self):
         """Return fixed weights."""
         return self.weights
+
+
+class RiskParityStrategy:
+    """Risk parity allocation based on inverse volatility."""
+
+    def __init__(self, volatilities):
+        self.volatilities = volatilities
+
+    def get_weights(self):
+        """Return risk parity weights."""
+        inv_vol = 1.0 / self.volatilities
+        weights = inv_vol / inv_vol.sum()
+        return weights
