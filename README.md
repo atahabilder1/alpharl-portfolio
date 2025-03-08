@@ -387,8 +387,9 @@ MIT License - see [LICENSE](LICENSE) file.
 
 **Anik Tahabilder**
 - PhD Student, Computer Science, Wayne State University
-- Research: Multimodal AI, Smart Contract Security, Quantitative Finance
+- Research: Multimodal AI, Deep Reinforcement Learning, Quantitative Finance
 - GitHub: [@atahabilder1](https://github.com/atahabilder1)
+- Email: tahabilderanik@gmail.com
 
 ---
 
