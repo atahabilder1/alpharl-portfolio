@@ -34,6 +34,17 @@ def calculate_win_rate(returns):
     """Calculate percentage of positive return days."""
     return (returns > 0).sum() / len(returns)
 
+def calculate_var(returns, confidence=0.95):
+    """Calculate Value at Risk."""
+    return returns.quantile(1 - confidence)
+
+
+def calculate_cvar(returns, confidence=0.95):
+    """Calculate Conditional Value at Risk (Expected Shortfall)."""
+    var = calculate_var(returns, confidence)
+    return returns[returns <= var].mean()
+
+
 def evaluate_portfolio(returns):
     """Calculate all performance metrics."""
     metrics = {
@@ -43,6 +54,8 @@ def evaluate_portfolio(returns):
         'max_drawdown': calculate_max_drawdown(returns),
         'annualized_return': (1 + returns.mean()) ** 252 - 1,
         'annualized_volatility': returns.std() * np.sqrt(252),
-        'win_rate': calculate_win_rate(returns)
+        'win_rate': calculate_win_rate(returns),
+        'var_95': calculate_var(returns, 0.95),
+        'cvar_95': calculate_cvar(returns, 0.95)
     }
     return metrics
