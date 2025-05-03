@@ -54,9 +54,20 @@ class MarketDataLoader:
 
         return df
 
-    def calculate_returns(self, prices):
-        """Calculate log returns from prices."""
-        returns = np.log(prices / prices.shift(1))
+    def calculate_returns(self, prices, method='log'):
+        """Calculate returns from prices.
+
+        Args:
+            prices: DataFrame of asset prices
+            method: 'log' for log returns or 'simple' for simple returns
+        """
+        if method == 'log':
+            returns = np.log(prices / prices.shift(1))
+        elif method == 'simple':
+            returns = prices.pct_change()
+        else:
+            raise ValueError(f"Unknown method: {method}. Use 'log' or 'simple'")
+
         return returns.dropna()
 
     def load_processed_data(self):
