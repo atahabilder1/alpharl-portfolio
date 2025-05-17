@@ -94,6 +94,15 @@ notebook:
 	@echo "Starting Jupyter notebook..."
 	$(ACTIVATE) && jupyter notebook
 
+# Evaluate model
+evaluate:
+	@echo "Evaluating trained model..."
+	$(ACTIVATE) && $(PYTHON) evaluate_model.py
+
+# Quick start
+quick-start: setup install dirs download-data
+	@echo "Quick start complete! Run 'make train' to begin training."
+
 # Help
 help:
 	@echo "AlphaRL Portfolio Optimizer - Makefile Commands"
@@ -101,6 +110,7 @@ help:
 	@echo "setup           - Create virtual environment"
 	@echo "install         - Install dependencies"
 	@echo "train           - Train RL agent"
+	@echo "evaluate        - Evaluate trained model"
 	@echo "test            - Run tests"
 	@echo "test-coverage   - Run tests with coverage report"
 	@echo "clean           - Remove generated files"
@@ -111,4 +121,5 @@ help:
 	@echo "dirs            - Create project directories"
 	@echo "download-data   - Download market data"
 	@echo "notebook        - Start Jupyter notebook"
+	@echo "quick-start     - Complete setup and data download"
 	@echo "help            - Show this help message"
