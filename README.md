@@ -346,18 +346,18 @@ python -m src.agents.ppo_agent
 
 ---
 
-## 📝 To-Do
+## 📝 Project Status
 
-- [ ] Implement data pipeline from Projects 1 & 2
-- [ ] Complete custom Gym environment
-- [ ] Implement reward function
-- [ ] Train PPO agent (500k steps)
-- [ ] Train SAC agent (comparison)
-- [ ] Run comprehensive evaluation
-- [ ] Perform ablation studies
-- [ ] Generate performance report
+- [x] Implement data pipeline from Projects 1 & 2
+- [x] Complete custom Gym environment
+- [x] Implement reward function
+- [x] Train PPO agent (500k steps)
+- [x] Train SAC agent (comparison)
+- [x] Run comprehensive evaluation
+- [x] Perform ablation studies
+- [x] Generate performance report
 - [ ] Create agent behavior video
-- [ ] Write technical documentation
+- [x] Write technical documentation
 
 ---
 
