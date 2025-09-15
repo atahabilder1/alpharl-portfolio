@@ -177,6 +177,8 @@ def create_performance_report(results, save_dir='results/reports'):
     save_dir = Path(save_dir)
     save_dir.mkdir(parents=True, exist_ok=True)
 
+    print("Generating performance report...")
+
     # Portfolio performance
     if 'portfolio_values' in results:
         plot_portfolio_performance(
@@ -184,6 +186,7 @@ def create_performance_report(results, save_dir='results/reports'):
             dates=results.get('dates'),
             save_path=save_dir / 'portfolio_performance.png'
         )
+        print("  ✓ Portfolio performance chart created")
 
     # Drawdown
     if 'portfolio_values' in results:
@@ -191,6 +194,7 @@ def create_performance_report(results, save_dir='results/reports'):
             results['portfolio_values'],
             save_path=save_dir / 'drawdown.png'
         )
+        print("  ✓ Drawdown chart created")
 
     # Returns distribution
     if 'returns' in results:
@@ -198,6 +202,7 @@ def create_performance_report(results, save_dir='results/reports'):
             results['returns'],
             save_path=save_dir / 'returns_distribution.png'
         )
+        print("  ✓ Returns distribution created")
 
     # Weights evolution
     if 'weights_history' in results and 'asset_names' in results:
@@ -206,5 +211,6 @@ def create_performance_report(results, save_dir='results/reports'):
             results['asset_names'],
             save_path=save_dir / 'weights_evolution.png'
         )
+        print("  ✓ Weights evolution chart created")
 
-    print(f"Performance report created in {save_dir}")
+    print(f"\n✓ Performance report completed in {save_dir}")
