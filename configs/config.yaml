@@ -1,0 +1,90 @@
+# AlphaRL Portfolio Optimizer Configuration
+
+data:
+  start_date: "2018-01-01"
+  end_date: "2025-01-01"
+  train_end: "2023-12-31"
+  val_end: "2024-06-30"
+  
+portfolio:
+  assets:
+    equities: [SPY, XLK, XLF, XLV, XLE]
+    fixed_income: [TLT, IEF]
+    alternatives: [GLD, BTC, ETH]
+  
+  constraints:
+    max_position_size: 0.25  # 25% per asset
+    max_equity_allocation: 0.60  # 60% total
+    max_fixed_income_allocation: 0.40  # 40% total
+    max_alternatives_allocation: 0.25  # 25% total
+    max_turnover: 0.50  # 50% per rebalance
+    min_cash: 0.0
+    max_cash: 0.20
+  
+  costs:
+    transaction_cost: 0.001  # 10 bps
+    slippage: 0.0005  # 5 bps
+
+environment:
+  state_features:
+    price_history_days: 20
+    include_project1_signals: true  # ML predictions
+    include_project2_risk: true  # Volatility, VaR
+    include_technical_indicators: true
+    include_macro_features: true
+  
+  action_space:
+    type: "discrete"  # or "continuous"
+    discrete_buckets: [0.0, 0.05, 0.10, 0.20, 0.30]
+  
+  reward:
+    target_metric: "sharpe_ratio"
+    risk_free_rate: 0.02
+    penalty_transaction_cost: 1.0
+    penalty_var_breach: 2.0
+    penalty_constraint_violation: 5.0
+  
+  episode:
+    length_days: 60  # Quarterly simulation
+    rebalance_frequency: 1  # Daily
+
+rl:
+  algorithm: "PPO"  # or "SAC", "A2C"
+  
+  ppo:
+    learning_rate: 0.0003
+    n_steps: 2048
+    batch_size: 64
+    n_epochs: 10
+    gamma: 0.99
+    gae_lambda: 0.95
+    clip_range: 0.2
+    ent_coef: 0.01
+  
+  sac:
+    learning_rate: 0.0003
+    buffer_size: 100000
+    learning_starts: 1000
+    batch_size: 256
+    tau: 0.005
+    gamma: 0.99
+  
+  training:
+    total_timesteps: 500000
+    eval_freq: 10000
+    n_eval_episodes: 5
+    save_freq: 50000
+
+evaluation:
+  metrics:
+    - sharpe_ratio
+    - sortino_ratio
+    - calmar_ratio
+    - max_drawdown
+    - annualized_return
+    - win_rate
+  
+  baselines:
+    - equal_weight
+    - 60_40
+    - project1_signals
