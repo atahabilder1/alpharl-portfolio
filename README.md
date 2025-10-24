@@ -365,8 +365,8 @@ python -m src.agents.ppo_agent
 
 This is the **capstone project** of a three-project portfolio:
 
-1. [Market Intelligence ML](https://github.com/aniktahabilder/market-intelligence-ml) - Price prediction & signals
-2. [FinRisk Analytics](https://github.com/aniktahabilder/finrisk-analytics) - Volatility & VaR modeling
+1. [Market Intelligence ML](https://github.com/atahabilder1/market-intelligence-ml) - Price prediction & signals
+2. [FinRisk Analytics](https://github.com/atahabilder1/finrisk-analytics) - Volatility & VaR modeling
 3. **AlphaRL Portfolio** ← *You are here* - RL-based optimization
 
 ---
